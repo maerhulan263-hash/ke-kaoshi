@@ -47,9 +47,25 @@ document.getElementById("qt").textContent=q[1];const an=document.getElementById(
 if(q[0]=="q"){const L=q[2];sh(L.map((x,i)=>[x,i])).forEach(([x,i])=>{const b=E("button","o");b.textContent=x;b.onclick=()=>{[...an.children].forEach(y=>y.disabled=true);
 if(i===0){b.classList.add("ok");sc++;snd("ok")}else{b.classList.add("no");snd("no");[...an.children].find(y=>y.textContent===L[0]).classList.add("ok");wr.push(id)}
 if(q[3])document.getElementById("ex").textContent=q[3];nx()};an.appendChild(b)})}
+else if(CK[id])codeUI(an,q,id);
 else{an.innerHTML=`<p class="t">Алдымен қағазға жаз, сосын жауапты аш</p>`;const b=E("button","","Жауапты көру");an.appendChild(b);
 b.onclick=()=>{an.innerHTML="";const p=E("pre");p.textContent=q[2];const y=E("button","","✅ Дұрыс жаздым"),n=E("button","r","❌ Қателестім");
 y.onclick=()=>{sc++;snd("ok");next()};n.onclick=()=>{wr.push(id);snd("no");next()};an.append(p,E("div","t","Өзің дұрыс жаздың ба?"),y,n)}}}
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const strip=s=>s.replace(/\/\*[\s\S]*?\*\//g,"").replace(/\/\/.*$/gm,"").replace(/\s+/g,"");
+function codeUI(an,q,id){an.innerHTML=`<p class="t">Кодты осы жерге жаз (C++). Сайт кодты іске қоспайды, тек қажетті бөліктердің бар-жоғын тексереді.</p>`;
+const ta=E("textarea");ta.rows=11;ta.spellcheck=false;ta.autocapitalize="off";ta.setAttribute("autocorrect","off");
+ta.onkeydown=e=>{if(e.key=="Tab"){e.preventDefault();ta.setRangeText("    ",ta.selectionStart,ta.selectionEnd,"end")}};
+const res=E("div","e"),chk=E("button","","✔ Тексеру"),giv=E("button","r","👁 Жауапты көру"),run=E("button","","▶ Нақты іске қосу (онлайн)");
+const box=E("div");let done=false;
+const ref=ok=>{done=true;ta.disabled=chk.disabled=giv.disabled=true;box.append(E("div","t",ok?"🎉 Дұрыс! Эталон шешіммен салыстыр:":"Дұрыс шешім:"));const p=E("pre");p.textContent=q[2];box.appendChild(p);nx()};
+chk.onclick=()=>{if(done)return;const c=strip(ta.value),L=CK[id].map(([l,r])=>[l,typeof r=="function"?r(c):r.test(c)]);
+L.push(["{ } және ( ) жақшалар жұп",c.split("{").length==c.split("}").length&&c.split("(").length==c.split(")").length]);
+res.innerHTML=L.map(x=>(x[1]?"✅ ":"❌ ")+esc(x[0])).join("<br>");
+if(L.every(x=>x[1])){sc++;snd("ok");ref(true)}else snd("no")};
+giv.onclick=()=>{if(done)return;wr.push(id);snd("no");ref(false)};
+run.onclick=()=>window.open("https://www.onlinegdb.com/online_c++_compiler","_blank");
+an.append(ta,E("div"),chk,giv,run,res,box)}
 function nx(){const b=E("button","","Келесі →");b.onclick=next;document.getElementById("nx").appendChild(b)}
 function next(){ix++;show()}
 function end(){const p=Math.round(sc/qs.length*100),d=ld();d.best=d.best||{};if(mode!="W"&&mode!="all"&&(d.best[mode]==null||p>d.best[mode]))d.best[mode]=p;
