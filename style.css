@@ -1,0 +1,18 @@
+*{box-sizing:border-box}body{margin:auto;font-family:system-ui,Arial,sans-serif;background:#12141c;color:#e8eaf2;padding:16px;max-width:760px}
+h1{font-size:22px;text-align:center;margin:8px 0 4px}h2{font-size:18px}.s,.t{color:#8d93a8;font-size:13px}.s{text-align:center;margin:0 0 16px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.c{background:#1d2030;border:2px solid #2a2e45;border-radius:12px;padding:10px;text-align:center;cursor:pointer;font-size:15px}
+.c:hover{border-color:#6c8cff}.c svg{width:64px;height:80px;image-rendering:pixelated}
+.me{border-color:#d4a82a}.me b{background:linear-gradient(90deg,#ffd54a,#ff6bd6,#5ad6ff,#ffd54a);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:m 3s linear infinite}
+@keyframes m{to{background-position:200%}}
+button{background:#3b4a8f;color:#fff;border:0;border-radius:10px;padding:10px 14px;font-size:15px;cursor:pointer;margin:4px 4px 4px 0}
+button.o{display:block;width:100%;text-align:left;background:#1d2030;border:2px solid #2a2e45;margin:6px 0}
+button.ok{border-color:#3ecf7a;background:#173324}button.no{border-color:#ff5a6a;background:#3a1a20}button.r{background:#8f3b3b}
+.q{background:#1d2030;border-radius:12px;padding:14px;margin:10px 0;line-height:1.5}
+pre{background:#0b0d14;border-radius:10px;padding:12px;overflow:auto;font-size:14px;color:#9fe3a8;white-space:pre-wrap}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:8px}.top svg{width:36px;height:45px;image-rendering:pixelated}
+.bar{height:6px;background:#2a2e45;border-radius:3px}.bar i{display:block;height:6px;background:#6c8cff;border-radius:3px}
+.e{color:#ffd68a;margin-top:8px;font-size:14px}.row{display:flex;gap:6px;flex-wrap:wrap}
+.ov{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center}.ov div{background:#1d2030;padding:20px;border-radius:12px;width:280px;text-align:center}
+.ov input{width:100%;padding:10px;font-size:16px;border-radius:8px;border:2px solid #3b4a8f;background:#12141c;color:#fff}
+textarea{width:100%;margin:8px 0;padding:10px;font:14px/1.4 ui-monospace,Consolas,monospace;background:#0b0d14;color:#9fe3a8;border:2px solid #2a2e45;border-radius:10px}
